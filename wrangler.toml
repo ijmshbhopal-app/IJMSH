@@ -15,5 +15,5 @@ SITE_URL = "https://ijmsh.org"
 [[d1_databases]]
 binding = "DB"
 database_name = "ijmsh-db"
-database_id = "c0f7fa64-78be-4ecf-b869-7ff299fdb9d4"
+database_id = "c4a8b564-8496-4a38-855f-131a6942e0f9"
 migrations_dir = "migrations"
