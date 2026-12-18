@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fbfaf6;
+  --surface: #ffffff;
+  --surface-elevated: #f3efe4;
+  --ink: #1c2233;
+  --muted: #555d70;
+  --navy: #1b2a6b;
+  --navy-hover: #131e50;
+  --gold: #b8860b;
+  --gold-text: #855e00;
+  --gold-solid: #d4a024;
+  --gold-ink: #12182b;
+  --line: #e3e1d8;
+  --chip: #eef0f7;
+  --on-navy: #ffffff;
+  --danger: #b42318;
+  --success: #166534;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d111d;
+  --surface: #141929;
+  --surface-elevated: #1b2236;
+  --ink: #edeff7;
+  --muted: #a4acc2;
+  --navy: #a9b8ff;
+  --navy-hover: #c5d0ff;
+  --gold: #e0b24a;
+  --gold-text: #e0b24a;
+  --gold-solid: #e0b24a;
+  --gold-ink: #0d111d;
+  --line: #272f47;
+  --chip: #1e253d;
+  --on-navy: #0d111d;
+  --danger: #f97066;
+  --success: #4ade80;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Noto Serif Devanagari", serif;
+  --font-display: "Playfair Display", "Source Serif 4", Georgia, serif;
+  --font-devanagari: "Noto Sans Devanagari", Mangal, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, "Noto Serif Devanagari", serif;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Playfair Display", "Source Serif 4", Georgia, serif;
+  color: var(--navy);
+  line-height: 1.22;
+}
+
+[lang="hi"] {
+  font-family: "Noto Sans Devanagari", Mangal, sans-serif;
+  line-height: 1.9;
+}
+
+/* Visible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Article body scholarly typography */
+.article-prose {
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.article-prose[lang="hi"] {
+  font-size: 1.05rem;
+  line-height: 1.92;
+}
+
+.article-prose p {
+  margin: 0.9rem 0;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.article-prose h2,
+.article-prose h3,
+.article-prose h4 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.25rem;
+  scroll-margin-top: 92px;
+}
+
+.article-prose .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.article-prose table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-family: "Inter", "Noto Sans Devanagari", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.article-prose th,
+.article-prose td {
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: 0.6rem 0.8rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+.article-prose th:last-child,
+.article-prose td:last-child {
+  border-right: 0;
+}
+
+.article-prose tr:last-child td {
+  border-bottom: 0;
+}
+
+.article-prose th {
+  background-color: var(--chip);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* Print / Save-as-PDF stylesheet for full articles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    line-height: 1.55 !important;
+  }
+
+  article header {
+    display: block !important;
+    border-color: #b8860b !important;
+  }
+
+  .article-prose {
+    max-width: 100% !important;
+    color: #000000 !important;
+  }
+
+  .article-prose h2,
+  .article-prose h3,
+  .article-prose h4,
+  article h1 {
+    color: #11193d !important;
+    break-after: avoid;
+  }
+
+  .article-prose .table-scroll {
+    overflow: visible !important;
+    border-color: #cccccc !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+}

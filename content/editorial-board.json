@@ -1,0 +1,167 @@
+{
+  "editorInChief": {
+    "name": "Dr. Dinesh Kumar Suryawanshi",
+    "role": "Editor-in-Chief",
+    "designation": "History",
+    "location": "Bhopal, Madhya Pradesh",
+    "photo": "/images/dinesh-suryawanshi.jpeg"
+  },
+  "editors": [
+    {
+      "name": "Dr. Jitendra Malviya",
+      "role": "Editor",
+      "designation": "Biology / Life Sciences",
+      "location": "Barkatullah University, Bhopal",
+      "photo": "/images/jitendra-malviya.jpg"
+    },
+    {
+      "name": "Dharmendra Kumar Chandel",
+      "role": "Editor",
+      "designation": "Assistant Professor",
+      "location": "SRT NES College, Barman, District Narsinghpur (M.P.)",
+      "phone": "9424398016",
+      "photo": "/images/dharmendra-chandel.jpeg"
+    },
+    {
+      "name": "Aditya Amrawanshi",
+      "role": "Editor",
+      "designation": "Assistant Professor (Health and Physical Education)",
+      "location": "Department of Health and Physical Education, Mahakaushal College of Science, Chhapara, District Seoni (M.P.)",
+      "phone": "7828878837",
+      "photo": "/images/aditya-amrawanshi.jpg"
+    }
+  ],
+  "members": [
+    {
+      "name": "Dr. Irfan Ahmed",
+      "discipline": "Chemistry",
+      "institution": "Retired Professor, Government PG College, Chhindwara"
+    },
+    {
+      "name": "Dr. Saurabh Shiva",
+      "discipline": "Geography",
+      "institution": "S.N. Shukla University, Shahdol"
+    },
+    {
+      "name": "Dr. Ramta Prasad Amravanshi",
+      "discipline": "History",
+      "institution": "Swami Vivekanand College, Narsinghpur"
+    },
+    {
+      "name": "Dr. J.S. Phusham",
+      "discipline": "History",
+      "institution": "Government PG College, Chhindwara"
+    },
+    {
+      "name": "Dr. Nitesh Kaur Bhatia",
+      "discipline": "History",
+      "institution": "IES University, Bhopal"
+    },
+    {
+      "name": "Dr. Vaishali Gupta",
+      "discipline": "Botany",
+      "institution": "Assistant Professor, Department of Botany, Rajmata Scindia Government Girls PG College, Chhindwara, MP"
+    },
+    {
+      "name": "Dr. Jitendra Sen",
+      "discipline": "Sociology",
+      "institution": "Assistant Professor, Pandit S. N. Shukla University, Shahdol, Madhya Pradesh"
+    },
+    {
+      "name": "Dr. Shubham Yadav",
+      "discipline": "English",
+      "institution": "Assistant Professor, Pandit S. N. Shukla University, Shahdol, Madhya Pradesh"
+    },
+    {
+      "name": "Dr. Lokesh Sahu",
+      "discipline": "Hindi",
+      "institution": "Assistant Professor, Pandit S. N. Shukla University, Shahdol, Madhya Pradesh"
+    },
+    {
+      "name": "Dr. Dilep Kumar Tiwari",
+      "discipline": "Hindi",
+      "institution": "Assistant Professor, Pandit S. N. Shukla University, Shahdol, Madhya Pradesh"
+    },
+    {
+      "name": "Dr. Shashimohan Sen",
+      "discipline": "Commerce",
+      "institution": "Assistant Professor, Department of Commerce, PMCOE Govt. Nehru PG College, Burhar, District Shahdol (M.P.)",
+      "phone": "700046033, 7389388333"
+    },
+    {
+      "name": "Dr. Laxmikant Chandela",
+      "discipline": "Hindi",
+      "institution": "Head of the Department of Hindi, Awadhesh Pratap University, Rewa (Madhya Pradesh), PIN - 486001"
+    },
+    {
+      "name": "Dr. Manish Taram",
+      "discipline": "Computer Science",
+      "institution": "Assistant Professor (I/c Tender & Website), Dept. of Comp. Sci., Pandit S. N. Shukla University, Shahdol, M.P.",
+      "phone": "9993914858"
+    },
+    {
+      "name": "डॉ. प्रवीण कुमार पाठक",
+      "discipline": "अकादमिक / मानविकी",
+      "institution": "शासकीय पी.जी. महाविद्यालय, रामपुर नैकिन, सीधी, मध्य प्रदेश",
+      "lang": "hi"
+    },
+    {
+      "name": "Dr. Kapil Dev Prajapati",
+      "discipline": "Mass Communication & Journalism",
+      "institution": "Department of Mass Communication and Journalism, Kushabhau Thakre University of Journalism and Mass Communication, Raipur, Chhattisgarh",
+      "phone": "9630513366, 9644335553"
+    },
+    {
+      "name": "Dr. Naveen Kumar Verma",
+      "discipline": "Botany",
+      "institution": "Assistant Professor, Department of Botany, Pradhanmantri College of Excellence, Government Autonomous Post Graduate College, Chhindwara (M.P.) 480001",
+      "email": "dr.naveenkverma@mp.gov.in",
+      "phone": "9300412044"
+    },
+    {
+      "name": "Dr. Aruna Parteti",
+      "discipline": "Editorial Board",
+      "institution": "Govt. P.G. College, Chhindwara, Madhya Pradesh"
+    },
+    {
+      "name": "Dr. Manoj Mahore",
+      "discipline": "Editorial Board",
+      "institution": "Govt. P.G. College, Chhindwara, Madhya Pradesh"
+    },
+    {
+      "name": "Dr. J.K. Vahane",
+      "discipline": "Editorial Board",
+      "institution": "Raja Shankar Shah University, Chhindwara, Madhya Pradesh"
+    },
+    {
+      "name": "Dr. Reenu Begum",
+      "discipline": "Economics",
+      "institution": "Assistant Professor (Economics), BNP Memorial Degree College, Jori, Rewa (M.P.)"
+    },
+    {
+      "name": "Dr. Ajay K. Sonwani",
+      "discipline": "Botany",
+      "institution": "Pandit S. N. Shukla University, Shahdol, Madhya Pradesh"
+    },
+    {
+      "name": "Dr. Ritu Sahu",
+      "discipline": "Botany",
+      "institution": "Editorial Board Member"
+    },
+    {
+      "name": "Dr. C.S. Shashimohan Sen",
+      "discipline": "Commerce",
+      "institution": "Madhya Pradesh"
+    },
+    {
+      "name": "Dr. Aditya Kumar Binakia",
+      "discipline": "Editorial Board",
+      "institution": "Govt. Rajmata Girls College, Chhindwara, Madhya Pradesh"
+    },
+    {
+      "name": "Dr. Pramod Kumar Aherwar",
+      "discipline": "History",
+      "institution": "Guest Lecturer, Department of History, Naveen Government College, Kanteli, District Mungeli (C.G.)"
+    }
+  ]
+}

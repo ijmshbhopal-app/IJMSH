@@ -1,0 +1,19 @@
+name = "ijmsh"
+main = "src/worker.ts"
+compatibility_date = "2026-12-03"
+
+[assets]
+directory = "./out"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+
+[vars]
+ENVIRONMENT = "production"
+SITE_URL = "https://ijmsh.org"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ijmsh-db"
+database_id = "c0f7fa64-78be-4ecf-b869-7ff299fdb9d4"
+migrations_dir = "migrations"
