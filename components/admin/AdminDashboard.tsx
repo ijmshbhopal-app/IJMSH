@@ -130,7 +130,14 @@ export function AdminDashboard() {
       toast(`Signed in as ${res.username}.`, "success");
       await fetchItems(res.token, statusFilter);
     } catch (err) {
-      setLoginError(err instanceof Error ? err.message : "Invalid username or password.");
+      const msg = err instanceof Error ? err.message : "Invalid username or password.";
+      if (msg.includes("HTTP 404")) {
+        setLoginError(
+          "Admin API (/api/admin/login) is unreachable in static mode. Run 'npm run build' and 'npx wrangler dev' locally, or deploy to Cloudflare Workers."
+        );
+      } else {
+        setLoginError(msg);
+      }
     } finally {
       setSigningIn(false);
     }

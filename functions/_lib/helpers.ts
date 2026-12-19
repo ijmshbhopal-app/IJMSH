@@ -57,13 +57,25 @@ export function enforceSameOrigin(request: Request, env: Env): Response | null {
   const allowedOrigins = new Set<string>([requestUrl.origin]);
   if (env.SITE_URL) {
     try {
-      allowedOrigins.add(new URL(env.SITE_URL).origin);
+      const siteUrl = new URL(env.SITE_URL);
+      allowedOrigins.add(siteUrl.origin);
+      const altHost = siteUrl.hostname.startsWith("www.")
+        ? siteUrl.hostname.slice(4)
+        : `www.${siteUrl.hostname}`;
+      allowedOrigins.add(`${siteUrl.protocol}//${altHost}${siteUrl.port ? `:${siteUrl.port}` : ""}`);
     } catch {
       // Ignore malformed SITE_URL
     }
   }
 
-  if (!allowedOrigins.has(origin)) {
+  let sameHost = false;
+  try {
+    sameHost = new URL(origin).hostname === requestUrl.hostname;
+  } catch {
+    sameHost = false;
+  }
+
+  if (!allowedOrigins.has(origin) && !sameHost) {
     return errorResponse("FORBIDDEN_ORIGIN", "Cross-origin request denied.", 403);
   }
   return null;
@@ -110,7 +122,9 @@ function base64UrlDecode(str: string): Uint8Array {
 }
 
 async function getSessionSigningKey(env: Env): Promise<CryptoKey | null> {
-  const secret = env.ADMIN_SESSION_SECRET || env.ADMIN_PASSWORD || env.ADMIN_TOKEN;
+  const secret = (env.ADMIN_SESSION_SECRET || env.ADMIN_PASSWORD || env.ADMIN_TOKEN)
+    ?.replace(/\r?\n$/, "")
+    .trim();
   if (!secret) return null;
   const keyMaterial = new TextEncoder().encode(`ijmsh-admin-session:${secret}`);
   return crypto.subtle.importKey(
@@ -168,7 +182,8 @@ export async function verifyAdminSessionToken(token: string, env: Env): Promise<
     const payload = JSON.parse(payloadJson) as { sub?: string; exp?: number };
     const now = Math.floor(Date.now() / 1000);
     if (!payload.exp || payload.exp <= now) return false;
-    if (env.ADMIN_USERNAME && payload.sub !== env.ADMIN_USERNAME) return false;
+    const expectedUser = env.ADMIN_USERNAME?.trim();
+    if (expectedUser && payload.sub !== expectedUser) return false;
     return true;
   } catch {
     return false;
@@ -176,7 +191,9 @@ export async function verifyAdminSessionToken(token: string, env: Env): Promise<
 }
 
 export async function requireAdmin(request: Request, env: Env): Promise<Response | null> {
-  const hasPasswordAuth = Boolean(env.ADMIN_USERNAME && env.ADMIN_PASSWORD);
+  const hasPasswordAuth = Boolean(
+    env.ADMIN_USERNAME?.trim() && env.ADMIN_PASSWORD?.replace(/\r?\n$/, "")
+  );
   const hasTokenAuth = Boolean(env.ADMIN_TOKEN);
 
   if (!hasPasswordAuth && !hasTokenAuth) {

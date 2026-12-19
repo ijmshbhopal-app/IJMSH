@@ -60,15 +60,24 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
   sql += " ORDER BY created_at DESC LIMIT 100";
 
-  const { results } = await env.DB.prepare(sql)
-    .bind(...bindings)
-    .all<AdminArticleRow>();
+  try {
+    const { results } = await env.DB.prepare(sql)
+      .bind(...bindings)
+      .all<AdminArticleRow>();
 
-  const items = results.map((row) => ({
-    ...row,
-    authors: parseJsonArray(row.authors),
-    keywords: parseJsonArray(row.keywords),
-  }));
+    const items = results.map((row) => ({
+      ...row,
+      authors: parseJsonArray(row.authors),
+      keywords: parseJsonArray(row.keywords),
+    }));
 
-  return jsonResponse({ ok: true, items });
+    return jsonResponse({ ok: true, items });
+  } catch (err) {
+    console.error("GET /api/admin/articles error:", err);
+    return errorResponse(
+      "DB_ERROR",
+      "Unable to load submitted articles. Verify that D1 migrations (0001_init.sql and 0002_pdf_chunks.sql) have been applied.",
+      500
+    );
+  }
 };

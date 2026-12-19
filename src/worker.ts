@@ -149,7 +149,12 @@ const worker: ExportedHandler<Env> = {
     const path = rawPath.length > 1 && rawPath.endsWith("/") ? rawPath.slice(0, -1) : rawPath;
 
     if (path === "/api" || path.startsWith("/api/")) {
-      return handleApiRequest(request, env, ctx, path);
+      try {
+        return await handleApiRequest(request, env, ctx, path);
+      } catch (err) {
+        console.error("Unhandled API Worker error:", err);
+        return errorResponse("INTERNAL_ERROR", "An unexpected server error occurred.", 500);
+      }
     }
 
     return serveStaticOrNotFound(request, env, url.origin);

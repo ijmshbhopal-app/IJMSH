@@ -75,10 +75,10 @@ npx wrangler d1 migrations apply ijmsh-db --remote
 ```
 
 ### Step 2: Add Cloudflare Turnstile Keys & Environment Variables
-1. In Cloudflare Dashboard → **Turnstile** → **Add widget**, add your domain (e.g., `ijmsh.org` and `*.workers.dev`).
+1. In Cloudflare Dashboard → **Turnstile** → **Add widget**, add your domain (e.g., `ijmsh.in` and `*.workers.dev`).
 2. Set build/environment variables in Cloudflare Workers:
    - `NEXT_PUBLIC_TURNSTILE_SITE_KEY=<your-site-key>`
-   - `NEXT_PUBLIC_SITE_URL=https://ijmsh.org`
+   - `NEXT_PUBLIC_SITE_URL=https://ijmsh.in`
    - `NODE_VERSION=20`
 
 ### Step 3: Set Encrypted Secrets

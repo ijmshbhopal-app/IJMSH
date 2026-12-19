@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   tagline: "Monthly · Online · Open Access",
   description:
     "A monthly, online, open-access scholarly journal for original research across the sciences, humanities, and multidisciplinary studies. Published from Bhopal, Madhya Pradesh.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://ijmsh.org",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://ijmsh.in",
   email: "ijmsbhopal2026@gmail.com",
   location: "Bhopal, Madhya Pradesh, India",
   issnNote: "Application filed (ID 77828)",
