@@ -36,7 +36,7 @@ export default function HomePage() {
     description: SITE_CONFIG.description,
     publisher: {
       "@type": "Organization",
-      name: SITE_CONFIG.name,
+      name: SITE_CONFIG.publisher,
       email: SITE_CONFIG.email,
       address: {
         "@type": "PostalAddress",
@@ -64,7 +64,15 @@ export default function HomePage() {
         aria-label="Journal quick facts"
         className="border-b border-[var(--line)] bg-[var(--surface)]"
       >
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-5 font-sans text-sm sm:px-6 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-5 font-sans text-sm sm:grid-cols-3 sm:px-6 lg:grid-cols-5">
+          <div className="col-span-2 sm:col-span-1">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--gold-text)]">
+              Publication
+            </span>
+            <span className="mt-0.5 block font-semibold text-[var(--ink)]">
+              {SITE_CONFIG.publisher}
+            </span>
+          </div>
           <div>
             <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--gold-text)]">
               Frequency

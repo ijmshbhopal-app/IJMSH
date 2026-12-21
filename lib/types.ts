@@ -54,6 +54,7 @@ export interface EditorialLeader {
   role: string;
   designation?: string;
   location: string;
+  email?: string;
   phone?: string;
   photo?: string;
 }

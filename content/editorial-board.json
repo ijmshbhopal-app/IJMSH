@@ -29,6 +29,24 @@
       "location": "Department of Health and Physical Education, Mahakaushal College of Science, Chhapara, District Seoni (M.P.)",
       "phone": "7828878837",
       "photo": "/images/aditya-amrawanshi.jpg"
+    },
+    {
+      "name": "Mr. Lokesh Parmar",
+      "role": "Editor",
+      "designation": "Assistant Professor",
+      "location": "Department of Pharmacy, Barkatullah University, Bhopal",
+      "email": "lokeshparmar48@gmail.com",
+      "phone": "8223037100",
+      "photo": "/images/lokesh-parmar.jpeg"
+    },
+    {
+      "name": "Dr. Rahul Shrivastava",
+      "role": "Editor",
+      "designation": "Assistant Professor",
+      "location": "Department of Electronics, Barkatullah University, Bhopal",
+      "email": "drrahulshrivastava10@gmail.com",
+      "phone": "+91-8962115095",
+      "photo": "/images/rahul-shrivastav.jpg"
     }
   ],
   "members": [

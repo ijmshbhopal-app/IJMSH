@@ -83,7 +83,8 @@ export function Hero3D() {
 
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg lg:text-xl">
               A monthly, online journal for original research and scholarship across the sciences,
-              humanities and the spaces between them. Published from Bhopal, Madhya Pradesh.
+              humanities and the spaces between them. Published by {SITE_CONFIG.publisher}, Bhopal,
+              Madhya Pradesh.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

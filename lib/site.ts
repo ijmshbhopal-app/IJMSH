@@ -1,6 +1,7 @@
 export const SITE_CONFIG = {
   name: "Indian Journal of Multidisciplinary Science & Humanities",
   shortName: "IJMSH",
+  publisher: "Dinesh Suryawanshi Publication House",
   tagline: "Monthly · Online · Open Access",
   description:
     "A monthly, online, open-access scholarly journal for original research across the sciences, humanities, and multidisciplinary studies. Published from Bhopal, Madhya Pradesh.",
