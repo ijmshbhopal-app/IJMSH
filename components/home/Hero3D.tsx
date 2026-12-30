@@ -10,7 +10,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, BookOpen, FilePlus2, Mail, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, FilePlus2, Mail, ShieldCheck } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site";
 import { JournalEmblem, WheelPatternWatermark } from "@/components/ui/JournalEmblem";
 import { Button } from "@/components/ui/button";
@@ -68,17 +68,12 @@ export function Hero3D() {
         <WheelPatternWatermark className="h-full w-full" />
       </motion.div>
 
-      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16 lg:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+      <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 md:pt-8 md:pb-12 lg:pt-10 lg:pb-14">
+        <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           {/* Left Editorial Copy */}
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/45 bg-[var(--gold)]/10 px-3.5 py-1 font-sans text-xs font-semibold text-[var(--gold-text)]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Volume 1, Issue 1 · November 2026 Now Open</span>
-            </div>
-
-            <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl lg:text-5xl">
-              {SITE_CONFIG.name}
+            <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl lg:text-5xl">
+              {SITE_CONFIG.name.replace(" & ", " and ")}
             </h1>
 
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg lg:text-xl">
@@ -114,7 +109,7 @@ export function Hero3D() {
             ref={stageRef}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
-            className="relative mx-auto w-full max-w-md py-4 sm:py-6"
+            className="relative mx-auto w-full max-w-md pt-0 pb-4 sm:pt-1 sm:pb-5"
             style={{ perspective: "1200px" }}
           >
             <motion.div

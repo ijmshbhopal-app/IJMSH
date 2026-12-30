@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Volume 1, Issue 1 – November 2026",
+  title: "Volume-1 | Issue - 1 | November - 2026",
   description: `Inaugural issue of ${SITE_CONFIG.shortName}: peer-reviewed articles across science, humanities, and multidisciplinary studies.`,
   alternates: { canonical: "/issues/vol-1-issue-1/" },
 };

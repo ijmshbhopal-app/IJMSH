@@ -14,7 +14,7 @@ export function SiteFooter() {
   return (
     <footer className="no-print border-t-4 border-[#D4A024] bg-[#11193D] text-[#EAEEF9] dark:bg-[#080C1C]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {/* Col 1: Brand */}
           <div className="space-y-4">
             <Link href="/" className="inline-block">
@@ -34,11 +34,11 @@ export function SiteFooter() {
             <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-[#FCE8B2] dark:text-[#E0B24A]">
               Journal
             </h3>
-            <ul className="mt-4 space-y-3 font-sans text-sm">
+            <ul className="mt-3 space-y-1.5 font-sans text-sm">
               <li>
                 <Link
                   href="/issues/vol-1-issue-1/"
-                  className="inline-flex min-h-[32px] items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
+                  className="inline-flex items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
                 >
                   Current Issue (Vol. 1, Issue 1)
                 </Link>
@@ -46,7 +46,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/issues/"
-                  className="inline-flex min-h-[32px] items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
+                  className="inline-flex items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
                 >
                   Archive
                 </Link>
@@ -54,7 +54,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/authors-index/"
-                  className="inline-flex min-h-[32px] items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
+                  className="inline-flex items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
                 >
                   Authors Index
                 </Link>
@@ -62,7 +62,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/about/"
-                  className="inline-flex min-h-[32px] items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
+                  className="inline-flex items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
                 >
                   About the Journal
                 </Link>
@@ -70,7 +70,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/editorial-board/"
-                  className="inline-flex min-h-[32px] items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
+                  className="inline-flex items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
                 >
                   Editorial Board
                 </Link>
@@ -78,7 +78,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/charges/"
-                  className="inline-flex min-h-[32px] items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
+                  className="inline-flex items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
                 >
                   APC Charges
                 </Link>
@@ -91,11 +91,11 @@ export function SiteFooter() {
             <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-[#FCE8B2] dark:text-[#E0B24A]">
               Authors &amp; Resources
             </h3>
-            <ul className="mt-4 space-y-3 font-sans text-sm">
+            <ul className="mt-3 space-y-1.5 font-sans text-sm">
               <li>
                 <Link
                   href="/submit/"
-                  className="inline-flex min-h-[32px] items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
+                  className="inline-flex items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
                 >
                   Submit Article
                 </Link>
@@ -103,7 +103,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/for-authors/"
-                  className="inline-flex min-h-[32px] items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
+                  className="inline-flex items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
                 >
                   For Authors
                 </Link>
@@ -111,7 +111,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/for-authors/#guidelines"
-                  className="inline-flex min-h-[32px] items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
+                  className="inline-flex items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
                 >
                   Submission Guidelines
                 </Link>
@@ -119,7 +119,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/about/#policies"
-                  className="inline-flex min-h-[32px] items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
+                  className="inline-flex items-center py-0.5 leading-snug text-[#D0D7EC] transition-colors hover:text-[#F0C765]"
                 >
                   Editorial &amp; Open Access Policies
                 </Link>
