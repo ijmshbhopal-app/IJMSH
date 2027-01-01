@@ -7,13 +7,17 @@ import { BoardPortrait } from "@/components/editorial/BoardPortrait";
 
 export const metadata: Metadata = {
   title: "Editorial Board",
-  description: `Publication details, Editor-in-Chief, Editors, and Editorial Board members of the ${SITE_CONFIG.name} (${SITE_CONFIG.shortName}).`,
+  description: `Publication details, Editor-in-Chief, Co-Editor-in-Chief, Editors, and Editorial Board members of the ${SITE_CONFIG.name} (${SITE_CONFIG.shortName}).`,
   alternates: { canonical: "/editorial-board/" },
 };
 
 export default function EditorialBoardPage() {
   const board = getEditorialBoard();
   const editors = board.editors || [];
+  const chiefLeaders = [
+    board.editorInChief,
+    ...(board.coEditorInChief ? [board.coEditorInChief] : []),
+  ];
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-10">
@@ -53,37 +57,82 @@ export default function EditorialBoardPage() {
         </div>
       </Card>
 
-      {/* Featured Editor-in-Chief Card */}
-      <Card className="border-[var(--gold)]/50 bg-[var(--chip)] p-6 sm:p-8">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <BoardPortrait
-              src={board.editorInChief.photo}
-              name={board.editorInChief.name}
-              size="lg"
-            />
-            <div>
-              <Badge variant="gold">
-                <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{board.editorInChief.role}</span>
-              </Badge>
-              <h2 className="mt-3 font-display text-2xl font-bold text-[var(--navy)] sm:text-3xl">
-                {board.editorInChief.name}
-              </h2>
-              {board.editorInChief.designation && (
-                <p className="mt-1 font-sans text-sm font-semibold text-[var(--ink)]">
-                  {board.editorInChief.designation}
-                </p>
-              )}
-            </div>
-          </div>
+      {/* Featured Editor-in-Chief & Co-Editor-in-Chief Cards */}
+      <div className="space-y-5">
+        {chiefLeaders.map((leader, idx) => (
+          <Card
+            key={leader.name}
+            className={
+              idx === 0
+                ? "border-[var(--gold)]/50 bg-[var(--chip)] p-6 sm:p-8"
+                : "border-[var(--gold)]/40 bg-[var(--surface)] p-6 sm:p-7"
+            }
+          >
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                <BoardPortrait src={leader.photo} name={leader.name} size="lg" />
+                <div>
+                  <Badge variant="gold">
+                    <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{leader.role}</span>
+                  </Badge>
+                  <h2 className="mt-3 font-display text-2xl font-bold text-[var(--navy)] sm:text-3xl">
+                    {leader.name}
+                  </h2>
+                  {leader.designation && (
+                    <p className="mt-1 font-sans text-sm font-semibold text-[var(--ink)]">
+                      {leader.designation}
+                    </p>
+                  )}
+                </div>
+              </div>
 
-          <p className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-[var(--muted)]">
-            <MapPin className="h-4 w-4 shrink-0 text-[var(--gold-text)]" aria-hidden="true" />
-            <span>{board.editorInChief.location}</span>
-          </p>
-        </div>
-      </Card>
+              <div className="space-y-1.5 font-sans text-sm text-[var(--muted)] sm:text-right">
+                <p className="inline-flex items-center gap-1.5 font-medium sm:justify-end">
+                  <MapPin className="h-4 w-4 shrink-0 text-[var(--gold-text)]" aria-hidden="true" />
+                  <span>{leader.location}</span>
+                </p>
+                {leader.email && (
+                  <p className="flex items-center gap-1.5 text-xs break-all sm:justify-end">
+                    <Mail
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--gold-text)]"
+                      aria-hidden="true"
+                    />
+                    <a
+                      href={`mailto:${leader.email}`}
+                      className="font-medium text-[var(--navy)] hover:underline"
+                    >
+                      {leader.email}
+                    </a>
+                  </p>
+                )}
+                {leader.phone && (
+                  <p className="flex items-center gap-1.5 text-xs sm:justify-end">
+                    <Phone
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--gold-text)]"
+                      aria-hidden="true"
+                    />
+                    <span>{leader.phone}</span>
+                  </p>
+                )}
+                {leader.orcid && (
+                  <p className="text-xs sm:justify-end">
+                    <span className="font-semibold text-[var(--ink)]">ORCID:</span>{" "}
+                    <a
+                      href={`https://orcid.org/${leader.orcid}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[var(--navy)] hover:underline"
+                    >
+                      {leader.orcid}
+                    </a>
+                  </p>
+                )}
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
 
       {/* Editors Section */}
       {editors.length > 0 && (
@@ -92,14 +141,11 @@ export default function EditorialBoardPage() {
           <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {editors.map((editor) => (
               <Card key={editor.name} className="p-5 hover:-translate-y-0.5 hover:shadow-md">
-                <div className="flex items-start gap-4">
-                  <BoardPortrait src={editor.photo} name={editor.name} size="md" />
-                  <div className="min-w-0 flex-1">
-                    <Badge variant="gold">{editor.role}</Badge>
-                    <h3 className="mt-2 font-display text-lg font-bold leading-snug text-[var(--navy)]">
-                      {editor.name}
-                    </h3>
-                  </div>
+                <div>
+                  <Badge variant="gold">{editor.role}</Badge>
+                  <h3 className="mt-2 font-display text-lg font-bold leading-snug text-[var(--navy)]">
+                    {editor.name}
+                  </h3>
                 </div>
                 {editor.designation && (
                   <p className="mt-3 font-sans text-xs font-semibold text-[var(--ink)]">

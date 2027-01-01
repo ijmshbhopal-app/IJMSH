@@ -6,14 +6,16 @@
     "location": "Bhopal, Madhya Pradesh",
     "photo": "/images/dinesh-suryawanshi.jpeg"
   },
+  "coEditorInChief": {
+    "name": "Dr. Jitendra Malviya",
+    "role": "Co-Editor-in-Chief",
+    "designation": "Department of Microbiology",
+    "location": "Barkatullah University, Bhopal, Madhya Pradesh – 462026, India",
+    "email": "jitmalviya123@gmail.com",
+    "orcid": "0000-0001-7501-0121",
+    "photo": "/images/jitendra-malviya.jpg"
+  },
   "editors": [
-    {
-      "name": "Dr. Jitendra Malviya",
-      "role": "Editor",
-      "designation": "Biology / Life Sciences",
-      "location": "Barkatullah University, Bhopal",
-      "photo": "/images/jitendra-malviya.jpg"
-    },
     {
       "name": "Dharmendra Kumar Chandel",
       "role": "Editor",
@@ -132,7 +134,7 @@
     {
       "name": "Dr. Naveen Kumar Verma",
       "discipline": "Botany",
-      "institution": "Assistant Professor, Department of Botany, Pradhanmantri College of Excellence, Government Autonomous Post Graduate College, Chhindwara (M.P.) 480001",
+      "institution": "Assistant Professor, Department of Botany, PM Shri College of Excellence, Government PG College, Dharam Tekri, Chhindwara, Madhya Pradesh – 480001, India",
       "email": "dr.naveenkverma@mp.gov.in",
       "phone": "9300412044"
     },
@@ -177,9 +179,69 @@
       "institution": "Govt. Rajmata Girls College, Chhindwara, Madhya Pradesh"
     },
     {
-      "name": "Dr. Pramod Kumar Aherwar",
+      "name": "Dr. Pramod Kumar Ahirwar",
       "discipline": "History",
-      "institution": "Guest Lecturer, Department of History, Naveen Government College, Kanteli, District Mungeli (C.G.)"
+      "institution": "Assistant Professor, Department of History, Naveen Government College, Kanteli, District Mungeli, Chhattisgarh, India"
+    },
+    {
+      "name": "Dr. Vijay Kumar Dixit",
+      "discipline": "Commerce",
+      "institution": "Assistant Professor, Department of Commerce, Indira Gandhi National Tribal University (IGNTU), Village-Lalpur, District Anuppur, Amarkantak, Madhya Pradesh – 484887, India",
+      "email": "vijaykdixit@igntu.ac.in"
+    },
+    {
+      "name": "Dr. Rajkumar Nagwanshee",
+      "discipline": "Economics",
+      "institution": "Associate Professor, Department of Economics, Guru Ghasidas Vishwavidyalaya (Central University), Koni, Bilaspur, Chhattisgarh – 495009, India",
+      "email": "raj.nagwanshee@gmail.com"
+    },
+    {
+      "name": "Dr. Ramesh Kumar Ahirwar",
+      "discipline": "Botany",
+      "institution": "Assistant Professor, Department of Botany, Guru Ghasidas Vishwavidyalaya (Central University), Bilaspur, Chhattisgarh, India",
+      "email": "ramesh.ahirwar@ggu.ac.in"
+    },
+    {
+      "name": "Dr. Rupesh Kapale",
+      "discipline": "Editorial Board",
+      "institution": "Government Pench Valley PG College, Parasia, District Chhindwara, Madhya Pradesh, India",
+      "email": "rupesh.kapale@mp.gov.in"
+    },
+    {
+      "name": "Dr. Mukesh Singh Mewada",
+      "discipline": "Zoology",
+      "institution": "Assistant Professor and Head, Department of Zoology, Jawaharlal Nehru Smriti Government PG College, Shujalpur, District Shajapur, Madhya Pradesh, India",
+      "email": "mukesh.mewada@mp.gov.in"
+    },
+    {
+      "name": "Dr. Nilesh Meshram",
+      "discipline": "History",
+      "institution": "Head, Department of History, Government Pench Valley PG College, Parasia, District Chhindwara, Madhya Pradesh, India",
+      "email": "he.drnileshkmeshram@mp.gov.in"
+    },
+    {
+      "name": "Dr. Jagdish Kumar Wahane",
+      "discipline": "Chemistry",
+      "institution": "Head, Department of Chemistry, Government Pench Valley PG College, Parasia, District Chhindwara, Madhya Pradesh, India",
+      "email": "he.drjagdishkwahane@mp.gov.in"
+    },
+    {
+      "name": "Dr. Surendra Sonwane",
+      "discipline": "Chemistry",
+      "institution": "Head, Department of Chemistry, Government College, Baihar, District Balaghat, Madhya Pradesh, India",
+      "email": "surendra.kumh.1980@mpeauth.nic.in"
+    },
+    {
+      "name": "Dr. Seema Brijesh Suryavanshi",
+      "discipline": "Zoology",
+      "institution": "Department of Zoology, Veer Savarkar Government College, Obedullaganj, District Raisen, Madhya Pradesh, India",
+      "email": "dr.seemawasnik@mp.gov.in"
+    },
+    {
+      "name": "Dr. Kajal Yadav",
+      "discipline": "Editorial Board",
+      "institution": "Assistant Professor, SAM Global University, Raisen, Madhya Pradesh, India",
+      "email": "kajalyadvv18@gmail.com"
     }
   ]
 }

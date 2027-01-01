@@ -56,11 +56,13 @@ export interface EditorialLeader {
   location: string;
   email?: string;
   phone?: string;
+  orcid?: string;
   photo?: string;
 }
 
 export interface EditorialBoardData {
   editorInChief: EditorialLeader;
+  coEditorInChief?: EditorialLeader;
   editors?: EditorialLeader[];
   members: BoardMember[];
 }
