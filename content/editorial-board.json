@@ -68,9 +68,9 @@
       "institution": "Swami Vivekanand College, Narsinghpur"
     },
     {
-      "name": "Dr. J.S. Phusham",
+      "name": "Dr. Jagmohan Singh Pusham",
       "discipline": "History",
-      "institution": "Government PG College, Chhindwara"
+      "institution": "Assistant Professor, Department of History, PMCoE, Govt. Auto PG College, Chhindwara, MP"
     },
     {
       "name": "Dr. Nitesh Kaur Bhatia",
@@ -147,11 +147,6 @@
       "name": "Dr. Manoj Mahore",
       "discipline": "Editorial Board",
       "institution": "Govt. P.G. College, Chhindwara, Madhya Pradesh"
-    },
-    {
-      "name": "Dr. J.K. Vahane",
-      "discipline": "Editorial Board",
-      "institution": "Raja Shankar Shah University, Chhindwara, Madhya Pradesh"
     },
     {
       "name": "Dr. Reenu Begum",
@@ -242,6 +237,19 @@
       "discipline": "Editorial Board",
       "institution": "Assistant Professor, SAM Global University, Raisen, Madhya Pradesh, India",
       "email": "kajalyadvv18@gmail.com"
+    },
+    {
+      "name": "Dr. Chandrabhan Uikey",
+      "discipline": "Physical Education",
+      "institution": "Department of Physical Education, Barkatullah University, Bhopal",
+      "email": "chandrabhan.uikey5@gmail.com"
+    },
+    {
+      "name": "Dr. Akshay Lodhi",
+      "discipline": "Physical Education",
+      "institution": "Assistant Professor, Department of Physical Education, Barkatullah University",
+      "email": "akshayalone786@gmail.com",
+      "phone": "7869022090"
     }
   ]
 }
