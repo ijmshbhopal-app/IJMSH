@@ -9,6 +9,8 @@ import { fetchApprovedArticles } from "@/lib/api-client";
 import { Card, Badge } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
+const ARCHIVE_HIDDEN_SLUGS = new Set(["vol-1-issue-2", "vol-1-issue-3"]);
+
 export function ArchiveVolumeList({ staticCountVol1 }: { staticCountVol1: number }) {
   const [uploadedByIssue, setUploadedByIssue] = React.useState<
     Record<string, PublicSubmittedArticle[]>
@@ -34,9 +36,11 @@ export function ArchiveVolumeList({ staticCountVol1 }: { staticCountVol1: number
     };
   }, []);
 
+  const visibleIssues = ISSUE_CATALOG.filter((issue) => !ARCHIVE_HIDDEN_SLUGS.has(issue.slug));
+
   return (
     <div className="space-y-6">
-      {ISSUE_CATALOG.map((issue) => {
+      {visibleIssues.map((issue) => {
         const uploaded = uploadedByIssue[issue.slug] || [];
         const baseCount = issue.slug === "vol-1-issue-1" ? staticCountVol1 : 0;
         const totalCount = baseCount + uploaded.length;
