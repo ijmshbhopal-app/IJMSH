@@ -7,16 +7,32 @@ import { BoardPortrait } from "@/components/editorial/BoardPortrait";
 
 export const metadata: Metadata = {
   title: "Editorial Board",
-  description: `Publication details, Editor-in-Chief, Co-Editor-in-Chief, Editors, and Editorial Board members of the ${SITE_CONFIG.name} (${SITE_CONFIG.shortName}).`,
+  description: `Publication details, Editor-in-Chief, Co-Editor-in-Chief, and Editorial Board members of the ${SITE_CONFIG.name} (${SITE_CONFIG.shortName}).`,
   alternates: { canonical: "/editorial-board/" },
 };
 
 export default function EditorialBoardPage() {
   const board = getEditorialBoard();
-  const editors = board.editors || [];
   const chiefLeaders = [
     board.editorInChief,
     ...(board.coEditorInChief ? [board.coEditorInChief] : []),
+  ];
+  const splitIndex = board.members.findIndex(
+    (member) => member.name === "Dr. Pramod Kumar Ahirwar"
+  );
+  const memberSections = [
+    {
+      heading: "Board Members",
+      items: splitIndex > 0 ? board.members.slice(0, splitIndex) : board.members,
+    },
+    ...(splitIndex > 0
+      ? [
+          {
+            heading: "Editorial Board Members",
+            items: board.members.slice(splitIndex),
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -29,8 +45,8 @@ export default function EditorialBoardPage() {
           Editorial Board
         </h1>
         <p className="mt-2 max-w-2xl text-base text-[var(--muted)]">
-          Editor-in-Chief, editors, and editorial board members guiding scholarly standards across
-          science, humanities, and multidisciplinary research.
+          Editor-in-Chief, Co-Editor-in-Chief, and editorial board members guiding scholarly
+          standards across science, humanities, and multidisciplinary research.
         </p>
       </header>
 
@@ -134,50 +150,48 @@ export default function EditorialBoardPage() {
         ))}
       </div>
 
-      {/* Editors Section */}
-      {editors.length > 0 && (
-        <section aria-label="Editors">
-          <h2 className="font-display text-2xl font-bold text-[var(--navy)]">Editors</h2>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {editors.map((editor) => (
-              <Card key={editor.name} className="p-5 hover:-translate-y-0.5 hover:shadow-md">
-                <div>
-                  <Badge variant="gold">{editor.role}</Badge>
-                  <h3 className="mt-2 font-display text-lg font-bold leading-snug text-[var(--navy)]">
-                    {editor.name}
-                  </h3>
-                </div>
-                {editor.designation && (
-                  <p className="mt-3 font-sans text-xs font-semibold text-[var(--ink)]">
-                    {editor.designation}
-                  </p>
-                )}
-                <p className="mt-1 font-sans text-sm leading-relaxed text-[var(--muted)]">
-                  {editor.location}
+      {/* Board Members & Editorial Board Members Grids */}
+      {memberSections.map((section) => (
+        <section key={section.heading} aria-label={section.heading}>
+          <h2 className="font-display text-2xl font-bold text-[var(--navy)]">{section.heading}</h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {section.items.map((member) => (
+              <Card key={member.name} className="p-5 hover:-translate-y-0.5 hover:shadow-md">
+                <h3
+                  lang={member.lang}
+                  className="font-display text-lg font-bold text-[var(--navy)]"
+                >
+                  {member.name}
+                </h3>
+                <p
+                  lang={member.lang}
+                  className="mt-1.5 font-sans text-sm leading-relaxed text-[var(--muted)]"
+                >
+                  {member.institution}
                 </p>
-                {(editor.email || editor.phone) && (
+                {(member.email || member.phone) && (
                   <div className="mt-3 space-y-1 border-t border-[var(--line)]/70 pt-2.5 font-sans text-xs text-[var(--muted)]">
-                    {editor.email && (
+                    {member.email && (
                       <p className="flex items-center gap-1.5 break-all">
                         <Mail
                           className="h-3.5 w-3.5 shrink-0 text-[var(--gold-text)]"
                           aria-hidden="true"
                         />
                         <a
-                          href={`mailto:${editor.email}`}
+                          href={`mailto:${member.email}`}
                           className="text-[var(--navy)] hover:underline"
                         >
-                          {editor.email}
+                          {member.email}
                         </a>
                       </p>
                     )}
-                    {editor.phone && (
+                    {member.phone && (
                       <p className="flex items-center gap-1.5">
                         <Phone
                           className="h-3.5 w-3.5 shrink-0 text-[var(--gold-text)]"
                           aria-hidden="true"
                         />
-                        <span>{editor.phone}</span>
+                        <span>{member.phone}</span>
                       </p>
                     )}
                   </div>
@@ -186,60 +200,7 @@ export default function EditorialBoardPage() {
             ))}
           </div>
         </section>
-      )}
-
-      {/* Board Members Grid */}
-      <section aria-label="Editorial board members">
-        <h2 className="font-display text-2xl font-bold text-[var(--navy)]">Board Members</h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {board.members.map((member) => (
-            <Card key={member.name} className="p-5 hover:-translate-y-0.5 hover:shadow-md">
-              <Badge variant="outline" lang={member.lang}>
-                {member.discipline}
-              </Badge>
-              <h3
-                lang={member.lang}
-                className="mt-3 font-display text-lg font-bold text-[var(--navy)]"
-              >
-                {member.name}
-              </h3>
-              <p
-                lang={member.lang}
-                className="mt-1.5 font-sans text-sm leading-relaxed text-[var(--muted)]"
-              >
-                {member.institution}
-              </p>
-              {(member.email || member.phone) && (
-                <div className="mt-3 space-y-1 border-t border-[var(--line)]/70 pt-2.5 font-sans text-xs text-[var(--muted)]">
-                  {member.email && (
-                    <p className="flex items-center gap-1.5 break-all">
-                      <Mail
-                        className="h-3.5 w-3.5 shrink-0 text-[var(--gold-text)]"
-                        aria-hidden="true"
-                      />
-                      <a
-                        href={`mailto:${member.email}`}
-                        className="text-[var(--navy)] hover:underline"
-                      >
-                        {member.email}
-                      </a>
-                    </p>
-                  )}
-                  {member.phone && (
-                    <p className="flex items-center gap-1.5">
-                      <Phone
-                        className="h-3.5 w-3.5 shrink-0 text-[var(--gold-text)]"
-                        aria-hidden="true"
-                      />
-                      <span>{member.phone}</span>
-                    </p>
-                  )}
-                </div>
-              )}
-            </Card>
-          ))}
-        </div>
-      </section>
+      ))}
     </div>
   );
 }
