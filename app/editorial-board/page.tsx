@@ -28,7 +28,7 @@ export default function EditorialBoardPage() {
     ...(splitIndex > 0
       ? [
           {
-            heading: "Editorial Board Members",
+            heading: "Members",
             items: board.members.slice(splitIndex),
           },
         ]
